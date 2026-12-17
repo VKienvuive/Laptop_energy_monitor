@@ -1,0 +1,22 @@
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Personal runtime database and backups
+history.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Build artifacts
+build/
+dist/
+*.spec
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

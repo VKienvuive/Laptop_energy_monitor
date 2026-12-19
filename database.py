@@ -50,11 +50,11 @@ def ket_luan(danh_sach_dong):
         if not dong_truoc[3]:
             giay_dung_pin += so_giay
             phan_tram_giam += max(0, dong_truoc[1] - dong_sau[1])
-    if giay_dung_pin >= 600 and phan_tram_giam >= 2:
+    if giay_dung_pin >= 300 :
         toc_do_hao = phan_tram_giam / (giay_dung_pin / 3600)
         noi_dung = f"Pin hao ≈ {toc_do_hao:.1f}%/giờ, dùng liên tục khoảng {100 / toc_do_hao:.1f} giờ từ 100% đến hết."
     else:
-        noi_dung = "Chưa đủ dữ liệu dùng pin (cần ít nhất 10 phút và pin giảm 2%) để tính tốc độ hao pin."
+        noi_dung = "Chưa đủ dữ liệu dùng pin (cần ít nhất 5 phút) để tính tốc độ hao pin."
     muc_thap_nhat = min(danh_sach_dong, key=lambda dong: dong[1])
     cong_suat_tb = sum(dong[2] for dong in danh_sach_dong) / len(danh_sach_dong)
     noi_dung += f"\nPin thấp nhất {muc_thap_nhat[1]:g}% lúc {muc_thap_nhat[0]:%H:%M}"

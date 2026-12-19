@@ -50,11 +50,13 @@ def ket_luan(danh_sach_dong):  # Tổng hợp mức pin thấp nhất, tốc đ�
         if not dong_truoc[3]:
             giay_dung_pin += so_giay
             phan_tram_giam += max(0, dong_truoc[1] - dong_sau[1])
-    if giay_dung_pin >= 300 :
+    if giay_dung_pin < 300:
+        noi_dung = "Chưa đủ dữ liệu dùng pin (cần ít nhất 5 phút) để tính tốc độ hao pin."
+    elif phan_tram_giam == 0:
+        noi_dung = "Pin chưa giảm, chưa thể dự đoán thời gian sử dụng."
+    else:
         toc_do_hao = phan_tram_giam / (giay_dung_pin / 3600)
         noi_dung = f"Pin hao ≈ {toc_do_hao:.1f}%/giờ, dùng liên tục khoảng {100 / toc_do_hao:.1f} giờ từ 100% đến hết."
-    else:
-        noi_dung = "Chưa đủ dữ liệu dùng pin (cần ít nhất 5 phút) để tính tốc độ hao pin."
     muc_thap_nhat = min(danh_sach_dong, key=lambda dong: dong[1])  # Dùng phần trăm pin ở vị trí 1 để tìm bản ghi có mức pin thấp nhất.
     cong_suat_tb = sum(dong[2] for dong in danh_sach_dong) / len(danh_sach_dong)
     noi_dung += f"\nPin thấp nhất {muc_thap_nhat[1]:g}% lúc {muc_thap_nhat[0]:%H:%M}"

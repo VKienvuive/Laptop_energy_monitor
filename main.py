@@ -29,7 +29,7 @@ def doc_cam_bien():  # Đọc pin, CPU và RAM mỗi 2 giây, cập nhật giao 
     else:
         chu_trang_thai = "🔋 Đang dùng pin"
         gio, phut = divmod(pin.secsleft // 60, 60)
-        if gio > 24 : con_lai = "Đang tính..."
+        if gio > 24 or gio < 0 : con_lai = "Đang tính..."
         else : con_lai = f"{gio}h {phut}m"
     cap_nhat_giam_sat(con_lai, cpu, psutil.virtual_memory().percent, pin_yeu)
     nhan_trang_thai.config(text=chu_trang_thai)

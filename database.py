@@ -1,63 +1,30 @@
-import math, shutil, sqlite3
-from datetime import datetime
-from config import TEP_CSDL, DINH_DANG_TG, NGUONG_NGAT_QUANG, NGUONG_PIN_YEU
-from contextlib import closing
+import os, sys
 
-def thuc_thi(cau_lenh, tham_so=()):
-    with closing(sqlite3.connect(TEP_CSDL)) as csdl, csdl:
-        return csdl.execute(cau_lenh, tham_so).fetchall()
+THU_MUC_GOC = os.path.dirname(sys.executable if getattr(sys, "frozen", False) else os.path.abspath(__file__))
+TEP_CSDL = os.path.join(THU_MUC_GOC, "history.db")
+DINH_DANG_TG = "%Y-%m-%d %H:%M:%S"
+NGUONG_PIN_YEU = 20
+NGUONG_NGAT_QUANG = 600
 
-def khoi_tao_csdl():
-    thuc_thi("CREATE TABLE IF NOT EXISTS history (time TEXT, battery REAL, watt REAL, plugged INTEGER)")
+MAU_NEN_CHINH = "#542630"
+MAU_NEN_TAB = "#3D1C25"
+MAU_THE = "#713542"
+MAU_CHU = "#FFF1F2"
+MAU_SO_LON = "#FFFFFF"
+MAU_NUT = "#C43D50"
+PHONG_CHU = "Segoe UI"
+MAU_PHU = "#93c5fd"
+MAU_DUONG_PIN = "#2563eb"
+MAU_DUONG_CONG_SUAT = "#0ea5e9"
+MAU_NGUONG = "#ef4444"
+MUC_NEN_CONG_SUAT = 8
 
-def ghi_dong(phan_tram, cong_suat, dang_sac):
-    thoi_gian = datetime.now().strftime(DINH_DANG_TG)
-    thuc_thi("INSERT INTO history (time, battery, watt, plugged) VALUES (?, ?, ?, ?)",
-            (thoi_gian, phan_tram, cong_suat, int(dang_sac)))
+BANG_CONG_SUAT_CPU = {
+    "intel": {"Y": 4.5, "U": 28, "V": 28, "P": 28, "H": 45, "HK": 45, "HQ": 45, "HX": 55},
+    "amd":   {"U": 28, "HS": 35, "H": 45, "HX": 55},
+}
 
-def doc_cac_ngay():
-    return [dong[0] for dong in thuc_thi("SELECT DISTINCT substr(time, 1, 10) FROM history ORDER BY 1 DESC")]
-
-def doc_cac_dong(ngay=None):
-    cau_lenh = "SELECT time, battery, watt, plugged FROM history"
-    if ngay:
-        cac_dong = thuc_thi(cau_lenh + " WHERE substr(time, 1, 10) = ? ORDER BY time, rowid", (ngay,))
-    else:
-        cac_dong = thuc_thi(cau_lenh + " ORDER BY time DESC, rowid DESC LIMIT 500")
-    return [(datetime.strptime(chuoi_tg, DINH_DANG_TG), pin, cong_suat, bool(sac)) for chuoi_tg, pin, cong_suat, sac in cac_dong]
-
-def xoa_cac_dong():
-    thuc_thi("DELETE FROM history")
-
-def sao_chep_csdl(duong_dan_dich):
-    shutil.copy2(TEP_CSDL, duong_dan_dich)
-
-def tach_khoang_trong(danh_sach_dong):
-    ket_qua = []
-    for dong in danh_sach_dong:
-        if ket_qua and (dong[0] - ket_qua[-1][0]).total_seconds() > NGUONG_NGAT_QUANG:
-            ket_qua.append((ket_qua[-1][0], math.nan, math.nan, False))
-        ket_qua.append(dong)
-    return ket_qua
-
-def ket_luan(danh_sach_dong):
-    giay_dung_pin = phan_tram_giam = dien_nang_wh = 0
-    for dong_truoc, dong_sau in zip(danh_sach_dong, danh_sach_dong[1:]):
-        so_giay = (dong_sau[0] - dong_truoc[0]).total_seconds()
-        if so_giay > NGUONG_NGAT_QUANG:
-            continue
-        dien_nang_wh += dong_truoc[2] * so_giay / 3600
-        if not dong_truoc[3]:
-            giay_dung_pin += so_giay
-            phan_tram_giam += max(0, dong_truoc[1] - dong_sau[1])
-    if giay_dung_pin >= 300 :
-        toc_do_hao = phan_tram_giam / (giay_dung_pin / 3600)
-        noi_dung = f"Pin hao ≈ {toc_do_hao:.1f}%/giờ, dùng liên tục khoảng {100 / toc_do_hao:.1f} giờ từ 100% đến hết."
-    else:
-        noi_dung = "Chưa đủ dữ liệu dùng pin (cần ít nhất 5 phút) để tính tốc độ hao pin."
-    muc_thap_nhat = min(danh_sach_dong, key=lambda dong: dong[1])
-    cong_suat_tb = sum(dong[2] for dong in danh_sach_dong) / len(danh_sach_dong)
-    noi_dung += f"\nPin thấp nhất {muc_thap_nhat[1]:g}% lúc {muc_thap_nhat[0]:%H:%M}"
-    cham_nguong = muc_thap_nhat[1] <= NGUONG_PIN_YEU and not muc_thap_nhat[3]
-    noi_dung += f", đã chạm ngưỡng cảnh báo {NGUONG_PIN_YEU}%." if cham_nguong else "."
-    return noi_dung + f"\nCông suất trung bình {cong_suat_tb:.1f} W, điện năng ≈ {dien_nang_wh:.2f} Wh (ước tính từ tải CPU)."
+trang_thai = {
+    "cong_suat_tham_chieu": 20,
+    "da_canh_bao": False,
+}

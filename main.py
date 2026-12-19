@@ -10,7 +10,7 @@ from tabs import (dung_the_giam_sat, cap_nhat_giam_sat, dung_the_suc_khoe,
                   dung_the_lich_su, dung_the_thong_ke)
 from ui_widgets import tao_nhan
 
-def doc_cam_bien():
+def doc_cam_bien():  # Đọc pin, CPU và RAM mỗi 2 giây, cập nhật giao diện và cảnh báo khi pin yếu.
     cua_so.after(2000, doc_cam_bien)
     pin = psutil.sensors_battery()
     cpu = psutil.cpu_percent()
@@ -39,12 +39,12 @@ def doc_cam_bien():
     if canh_bao_dau:
         messagebox.showwarning("Pin yếu", f"Pin còn {trang_thai['phan_tram']:g}%, hãy cắm sạc!")
 
-def ghi_dinh_ky():
+def ghi_dinh_ky():  # Ghi lịch sử mỗi 10 giây nếu máy nhận diện được pin.
     cua_so.after(10000, ghi_dinh_ky)
     if trang_thai["co_pin"]:
         ghi_dong(trang_thai["phan_tram"], trang_thai["cong_suat"], trang_thai["dang_sac"])
 
-def chay_ung_dung():
+def chay_ung_dung():  # Khởi tạo cơ sở dữ liệu, tạo cửa sổ và bắt đầu theo dõi.
     global cua_so, nhan_trang_thai
     psutil.cpu_percent()  # lần gọi đầu luôn trả 0,0; gọi sớm để mẫu đầu tiên đúng
     nhan_dien_cong_suat_cpu()

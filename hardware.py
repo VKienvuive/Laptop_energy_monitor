@@ -1,7 +1,7 @@
 import os, re, subprocess, tempfile
 from config import BANG_CONG_SUAT_CPU, trang_thai
 
-def nhan_dien_cong_suat_cpu():
+def nhan_dien_cong_suat_cpu():  # Tra công suất tham chiếu theo hãng và hậu tố CPU.
     """Đọc tên CPU Windows và ước tính mức công suất theo hậu tố."""
     try:
         ten_cpu = subprocess.check_output(
@@ -27,7 +27,7 @@ def nhan_dien_cong_suat_cpu():
     muc_cong_suat = BANG_CONG_SUAT_CPU.get(hang, {}).get(hau_to)
     trang_thai["cong_suat_tham_chieu"] = muc_cong_suat or 20
 
-def quet_suc_khoe_pin():
+def quet_suc_khoe_pin():  # So sánh dung lượng sạc đầy với dung lượng thiết kế để tính sức khỏe pin.
     """Trả về bộ (dung_luong_thiet_ke, dung_luong_sac_day, ty_le_pin) từ báo cáo pin Windows."""
     tep_tam = os.path.join(tempfile.gettempdir(), "battery.xml")
     subprocess.run(["powercfg", "/batteryreport", "/xml", "/output", tep_tam], check=True,

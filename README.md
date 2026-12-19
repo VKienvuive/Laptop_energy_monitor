@@ -19,8 +19,6 @@ python main.py
 
 Ở những lần sau, chỉ cần chạy `python main.py` trong cùng thư mục và môi trường Python.
 
-Nếu gặp lỗi `ImportError: cannot import name 'khoi_tao_csdl'`, hãy kiểm tra [database.py](database.py). Tệp này cần có các hàm làm việc với SQLite như `khoi_tao_csdl()` và `ghi_dong()`. Nếu nội dung trùng với [config.py](config.py), hãy khôi phục đúng tệp cơ sở dữ liệu từ bản sao dự án.
-
 ## 2. Sử dụng bốn thẻ chức năng
 
 | Thẻ | Cách sử dụng |

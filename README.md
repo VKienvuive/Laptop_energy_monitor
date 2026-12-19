@@ -119,14 +119,14 @@ python main.py
 ## 7. Hạn chế
 
 - Công thức công suất dùng mức nền cố định 8 W và tải CPU. Màn hình, GPU, ổ đĩa và các thiết bị ngoại vi đều có thể làm mức tiêu thụ thực tế khác đáng kể so với kết quả hiển thị.
-- Các CPU cùng hậu tố có thể có giới hạn công suất khác nhau. Với dòng Intel Y, mức tham chiếu 4,5 W thấp hơn mức nền 8 W nên công thức hiện tại cho kết quả giảm khi tải CPU tăng.
+- Các CPU cùng hậu tố có thể có giới hạn công suất khác nhau. Với dòng Intel Y, mức tham chiếu 4,5 W thấp hơn mức nền 8 W nên ứng dụng dùng mức nền 8 W làm mức tham chiếu tối thiểu; công suất hiển thị của dòng này luôn bằng 8 W bất kể tải CPU.
 - Việc đọc tên CPU và quét sức khỏe pin phụ thuộc vào công cụ của Windows. Nếu hệ thống không nhận diện được pin, ứng dụng vẫn hiển thị CPU và RAM nhưng sẽ không ghi lịch sử mới.
 - Ứng dụng chỉ thu thập dữ liệu khi đang chạy. Nếu đóng cửa sổ hoặc máy ngủ trong thời gian dài, thống kê có thể thiếu một phần hoạt động trong ngày.
 - Cơ sở dữ liệu tiếp tục tăng theo thời gian vì ứng dụng chưa tự dọn bản ghi cũ. Giao diện hiện chỉ hỗ trợ xóa toàn bộ lịch sử.
 
 ## 8. Hướng phát triển
 
-1. **Cải thiện độ chính xác** bằng cách ưu tiên số liệu công suất xả pin khi thiết bị hỗ trợ, cho phép hiệu chỉnh mức tham chiếu và xử lý trường hợp công suất tham chiếu thấp hơn mức nền.
+1. **Cải thiện độ chính xác** bằng cách ưu tiên số liệu công suất xả pin khi thiết bị hỗ trợ, cho phép hiệu chỉnh mức tham chiếu và có cách ước tính riêng cho các CPU công suất rất thấp.
 2. **Mở rộng thống kê** để so sánh theo tuần, tháng và tách riêng điện năng ước tính khi dùng pin với khi cắm sạc.
 3. **Quản lý lịch sử linh hoạt hơn** bằng bộ lọc theo khoảng ngày, tùy chọn xóa dữ liệu cũ, khôi phục bản sao lưu và xuất CSV hoặc Excel.
 4. **Bổ sung tùy chọn cá nhân** để thay đổi ngưỡng cảnh báo, chu kỳ cập nhật và chu kỳ ghi dữ liệu ngay trên giao diện.

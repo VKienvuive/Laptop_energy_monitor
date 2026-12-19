@@ -1,7 +1,7 @@
 import os, re, subprocess, tempfile
 from config import BANG_CONG_SUAT_CPU, trang_thai
 
-def detect_cpu_power():
+def nhan_dien_cong_suat_cpu():
     """Đọc tên CPU Windows và ước tính mức công suất theo hậu tố."""
     try:
         ten_cpu = subprocess.check_output(
@@ -15,9 +15,10 @@ def detect_cpu_power():
 
     trang_thai["ten_cpu"] = ten_cpu
     ten = ten_cpu.upper()
-    hang = "intel" if "INTEL" in ten or "CORE" in ten else ""
-    if not hang and ("AMD" in ten or "RYZEN" in ten):
+    if "AMD" in ten or "RYZEN" in ten:
         hang = "amd"
+    else:
+        hang = "intel" if "INTEL" in ten or "CORE" in ten else ""
     khop = re.search(r"\b\d{3,5}(HX|HS|HK|HQ|[YUVPH])\b", ten)
     if not khop and hang == "amd":
         khop = re.search(r"\bAI\s+\d+\s+(HX|HS|H)\s+\d{3}\b", ten)
@@ -25,14 +26,14 @@ def detect_cpu_power():
     if not hau_to and hang == "intel" and re.search(r"\b\d{4}G[147]\b", ten):
         hau_to = "U"
 
-    watt = BANG_CONG_SUAT_CPU.get(hang, {}).get(hau_to)
-    trang_thai["cong_suat_tdp"] = watt or 45
+    muc_cong_suat = BANG_CONG_SUAT_CPU.get(hang, {}).get(hau_to)
+    trang_thai["cong_suat_tham_chieu"] = muc_cong_suat or 45
     trang_thai["quy_tac_cpu"] = (
-        f"Hậu tố {hau_to} ({hang.upper()}): dùng mức ước tính {watt:g} W" if watt
+        f"Hậu tố {hau_to} ({hang.upper()}): dùng mức ước tính {muc_cong_suat:g} W" if muc_cong_suat
         else "Không nhận diện được hậu tố; dùng mức dự phòng 45 W"
     )
 
-def scan_battery_health():
+def quet_suc_khoe_pin():
     """Trả về bộ (dung_luong_thiet_ke, dung_luong_sac_day, ty_le_pin) từ báo cáo pin Windows."""
     tep_tam = os.path.join(tempfile.gettempdir(), "battery.xml")
     subprocess.run(["powercfg", "/batteryreport", "/xml", "/output", tep_tam], check=True,

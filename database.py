@@ -3,36 +3,36 @@ from datetime import datetime
 from config import TEP_CSDL, DINH_DANG_TG, NGUONG_NGAT_QUANG, NGUONG_PIN_YEU
 from contextlib import closing
 
-def execute(sql, params=()):
-    with closing(sqlite3.connect(TEP_CSDL)) as db, db:
-        return db.execute(sql, params).fetchall()
+def thuc_thi(cau_lenh, tham_so=()):
+    with closing(sqlite3.connect(TEP_CSDL)) as csdl, csdl:
+        return csdl.execute(cau_lenh, tham_so).fetchall()
 
-def init_db():
-    execute("CREATE TABLE IF NOT EXISTS history (time TEXT, battery REAL, watt REAL, plugged INTEGER)")
+def khoi_tao_csdl():
+    thuc_thi("CREATE TABLE IF NOT EXISTS history (time TEXT, battery REAL, watt REAL, plugged INTEGER)")
 
-def log_row(phan_tram, cong_suat, dang_sac):
+def ghi_dong(phan_tram, cong_suat, dang_sac):
     thoi_gian = datetime.now().strftime(DINH_DANG_TG)
-    execute("INSERT INTO history (time, battery, watt, plugged) VALUES (?, ?, ?, ?)",
+    thuc_thi("INSERT INTO history (time, battery, watt, plugged) VALUES (?, ?, ?, ?)",
             (thoi_gian, phan_tram, cong_suat, int(dang_sac)))
 
-def read_days():
-    return [row[0] for row in execute("SELECT DISTINCT substr(time, 1, 10) FROM history ORDER BY 1 DESC")]
+def doc_cac_ngay():
+    return [dong[0] for dong in thuc_thi("SELECT DISTINCT substr(time, 1, 10) FROM history ORDER BY 1 DESC")]
 
-def read_rows(ngay=None):
-    sql = "SELECT time, battery, watt, plugged FROM history"
+def doc_cac_dong(ngay=None):
+    cau_lenh = "SELECT time, battery, watt, plugged FROM history"
     if ngay:
-        rows = execute(sql + " WHERE substr(time, 1, 10) = ? ORDER BY time, rowid", (ngay,))
+        cac_dong = thuc_thi(cau_lenh + " WHERE substr(time, 1, 10) = ? ORDER BY time, rowid", (ngay,))
     else:
-        rows = execute(sql + " ORDER BY time DESC, rowid DESC LIMIT 500")
-    return [(datetime.strptime(t, DINH_DANG_TG), pin, watt, bool(sac)) for t, pin, watt, sac in rows]
+        cac_dong = thuc_thi(cau_lenh + " ORDER BY time DESC, rowid DESC LIMIT 500")
+    return [(datetime.strptime(chuoi_tg, DINH_DANG_TG), pin, cong_suat, bool(sac)) for chuoi_tg, pin, cong_suat, sac in cac_dong]
 
-def clear_rows():
-    execute("DELETE FROM history")
+def xoa_cac_dong():
+    thuc_thi("DELETE FROM history")
 
-def copy_db(duong_dan_dich):
+def sao_chep_csdl(duong_dan_dich):
     shutil.copy2(TEP_CSDL, duong_dan_dich)
 
-def split_gaps(danh_sach_dong):
+def tach_khoang_trong(danh_sach_dong):
     ket_qua = []
     for dong in danh_sach_dong:
         if ket_qua and (dong[0] - ket_qua[-1][0]).total_seconds() > NGUONG_NGAT_QUANG:
@@ -40,7 +40,7 @@ def split_gaps(danh_sach_dong):
         ket_qua.append(dong)
     return ket_qua
 
-def conclude(danh_sach_dong):
+def ket_luan(danh_sach_dong):
     giay_dung_pin = phan_tram_giam = dien_nang_wh = 0
     for dong_truoc, dong_sau in zip(danh_sach_dong, danh_sach_dong[1:]):
         so_giay = (dong_sau[0] - dong_truoc[0]).total_seconds()
@@ -58,5 +58,6 @@ def conclude(danh_sach_dong):
     muc_thap_nhat = min(danh_sach_dong, key=lambda dong: dong[1])
     cong_suat_tb = sum(dong[2] for dong in danh_sach_dong) / len(danh_sach_dong)
     noi_dung += f"\nPin thấp nhất {muc_thap_nhat[1]:g}% lúc {muc_thap_nhat[0]:%H:%M}"
-    noi_dung += f", đã chạm ngưỡng cảnh báo {NGUONG_PIN_YEU}%." if muc_thap_nhat[1] <= NGUONG_PIN_YEU else "."
+    cham_nguong = muc_thap_nhat[1] <= NGUONG_PIN_YEU and not muc_thap_nhat[3]
+    noi_dung += f", đã chạm ngưỡng cảnh báo {NGUONG_PIN_YEU}%." if cham_nguong else "."
     return noi_dung + f"\nCông suất trung bình {cong_suat_tb:.1f} W, điện năng ≈ {dien_nang_wh:.2f} Wh (ước tính từ tải CPU)."

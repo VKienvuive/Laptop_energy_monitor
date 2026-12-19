@@ -29,7 +29,7 @@ Người dùng có thể kiểm tra pin còn giữ được bao nhiêu dung lư�
 Ứng dụng đọc tên CPU, tra bảng trong `config.py` theo hãng và hậu tố rồi chọn mức công suất tham chiếu. Nếu không đọc được tên CPU hoặc không tìm thấy quy tắc phù hợp, ứng dụng dùng **45 W**.
 
 ```text
-Công suất ước tính (W) = 8 + (Tải CPU (%) / 100) × (Công suất tham chiếu (W) − 8)
+Công suất ước tính (W) = Công suất nền + (Tải CPU (%) / 100) × (Công suất tham chiếu (W) − công suất nền)
 ```
 
 Ví dụ, với mức tham chiếu 45 W và tải CPU 50%, kết quả là **26,5 W**. Nếu duy trì mức này trong 30 phút, điện năng ước tính là **13,25 Wh**.

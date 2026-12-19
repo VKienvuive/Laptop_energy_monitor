@@ -16,7 +16,10 @@ Khuyến nghị dùng Windows 10 hoặc 11 và Python 3.11 hoặc 3.12 có sẵn
 python -m pip install -r requirements.txt
 python main.py
 ```
-
+Hoặc tự cài bằng lệnh :
+```bat
+python -m pip install psutil matplotlib
+```
 Ở những lần sau, chỉ cần chạy `python main.py` trong cùng thư mục và môi trường Python.
 
 ## 2. Sử dụng bốn thẻ chức năng

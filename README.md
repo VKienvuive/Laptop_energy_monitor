@@ -112,7 +112,7 @@ python -m pip install psutil matplotlib.
 4. **Bổ sung tùy chọn cá nhân** để thay đổi ngưỡng cảnh báo, chu kỳ cập nhật và chu kỳ ghi dữ liệu ngay trên giao diện.
 5. **Hỗ trợ chạy nền** ở khay hệ thống và đóng gói thành tệp thực thi Windows để người dùng có thể chạy ứng dụng mà không cần cài Python riêng.
 ## Thông tin sinh viên :
-Họ và tên : Vũ Trung Kiên.\
-Lớp hành chính : T26CQHT01-B.\
-Môn : Nhập môn tin học lập trình.\ 
-Mã SV : B26DCCN354.\
+- Họ và tên : Vũ Trung Kiên.
+- Lớp hành chính : T26CQHT01-B.
+- Môn : Nhập môn tin học lập trình.
+- Mã SV : B26DCCN354.

@@ -29,7 +29,8 @@ def doc_cam_bien():
     else:
         chu_trang_thai = "🔋 Đang dùng pin"
         gio, phut = divmod(pin.secsleft // 60, 60)
-        con_lai = f"{gio}h {phut}m" if pin.secsleft > 0 else "Đang tính..."
+        if gio > 24 : con_lai = "Đang tính..."
+        else : con_lai = f"{gio}h {phut}m"
     cap_nhat_giam_sat(con_lai, cpu, psutil.virtual_memory().percent, pin_yeu)
     nhan_trang_thai.config(text=chu_trang_thai)
 
@@ -58,8 +59,6 @@ def chay_ung_dung():
     thanh_tieu_de.pack(fill="x", padx=20, pady=12)
     tao_nhan(thanh_tieu_de, "⚡ Giám sát & phân tích điện năng", 16, "white", True, side="left")
     nhan_trang_thai = tao_nhan(thanh_tieu_de, "", 11, MAU_PHU, True, side="right")
-    thong_tin_cpu = f"CPU: {trang_thai['ten_cpu']} | {trang_thai['quy_tac_cpu']}"
-    tao_nhan(cua_so, thong_tin_cpu, 9, MAU_PHU, padx=22, pady=(0, 6))
 
     khung_tab = ttk.Notebook(cua_so)
     khung_tab.pack(fill="both", expand=True, padx=12, pady=(0, 12))

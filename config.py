@@ -17,7 +17,7 @@ MAU_PHU = "#93c5fd"
 MAU_DUONG_PIN = "#2563eb"
 MAU_DUONG_CONG_SUAT = "#0ea5e9"
 MAU_NGUONG = "#ef4444"
-MUC_NEN_CONG_SUAT = 0
+MUC_NEN_CONG_SUAT = 8
 
 BANG_CONG_SUAT_CPU = {
     "intel": {"Y": 4.5, "U": 28, "V": 28, "P": 28, "H": 45, "HK": 45, "HQ": 45, "HX": 55},
@@ -25,7 +25,6 @@ BANG_CONG_SUAT_CPU = {
 }
 
 trang_thai = {
-    "cong_suat_tham_chieu": 45,
-    "ten_cpu": "Chưa xác định",
+    "cong_suat_tham_chieu": 20,
     "da_canh_bao": False,
 }

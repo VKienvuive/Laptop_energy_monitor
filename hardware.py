@@ -10,10 +10,8 @@ def nhan_dien_cong_suat_cpu():
             text=True, timeout=8, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)
         ).strip()
     except (OSError, subprocess.SubprocessError, UnicodeError):
-        trang_thai["quy_tac_cpu"] = "Không đọc được tên CPU; dùng mức dự phòng 45 W"
         return
 
-    trang_thai["ten_cpu"] = ten_cpu
     ten = ten_cpu.upper()
     if "AMD" in ten or "RYZEN" in ten:
         hang = "amd"
@@ -27,11 +25,7 @@ def nhan_dien_cong_suat_cpu():
         hau_to = "U"
 
     muc_cong_suat = BANG_CONG_SUAT_CPU.get(hang, {}).get(hau_to)
-    trang_thai["cong_suat_tham_chieu"] = muc_cong_suat or 45
-    trang_thai["quy_tac_cpu"] = (
-        f"Hậu tố {hau_to} ({hang.upper()}): dùng mức ước tính {muc_cong_suat:g} W" if muc_cong_suat
-        else "Không nhận diện được hậu tố; dùng mức dự phòng 45 W"
-    )
+    trang_thai["cong_suat_tham_chieu"] = muc_cong_suat or 20
 
 def quet_suc_khoe_pin():
     """Trả về bộ (dung_luong_thiet_ke, dung_luong_sac_day, ty_le_pin) từ báo cáo pin Windows."""

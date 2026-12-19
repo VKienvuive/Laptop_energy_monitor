@@ -83,7 +83,7 @@ Khi khởi động lần đầu, ứng dụng tự tạo **`history.db`** bên c
 Nếu tải dự án dưới dạng ZIP, hãy giải nén trước. Mở thư mục chứa `main.py` và `requirements.txt` trong File Explorer, nhập `powershell` vào thanh địa chỉ rồi nhấn Enter.
 
 ### Bước 2. Cài thư viện và khởi chạy
-Cài thư viện bằng lệnh :
+Cài thư viện bằng lệnh :\
 python -m pip install psutil matplotlib.
 
 ### Bước 3. Sử dụng ứng dụng
@@ -112,7 +112,7 @@ python -m pip install psutil matplotlib.
 4. **Bổ sung tùy chọn cá nhân** để thay đổi ngưỡng cảnh báo, chu kỳ cập nhật và chu kỳ ghi dữ liệu ngay trên giao diện.
 5. **Hỗ trợ chạy nền** ở khay hệ thống và đóng gói thành tệp thực thi Windows để người dùng có thể chạy ứng dụng mà không cần cài Python riêng.
 ## Thông tin sinh viên :
-Họ và tên : Vũ Trung Kiên.
-Lớp hành chính : T26CQHT01-B.
-Môn : Nhập môn tin học lập trình. 
-Mã SV : B26DCCN354.
+Họ và tên : Vũ Trung Kiên.\
+Lớp hành chính : T26CQHT01-B.\
+Môn : Nhập môn tin học lập trình.\ 
+Mã SV : B26DCCN354.\
